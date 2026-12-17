@@ -3,7 +3,6 @@ $projects = @(
     ".\Haondt.Core\Haondt.Core.csproj",
     ".\Haondt.Identity\Haondt.Identity.csproj",
     ".\Haondt.Persistence\Haondt.Persistence.csproj",
-    ".\Haondt.Persistence.MongoDb\Haondt.Persistence.MongoDb.csproj",
     ".\Haondt.Persistence.Postgresql\Haondt.Persistence.Postgresql.csproj",
     ".\Haondt.Persistence.Sqlite\Haondt.Persistence.Sqlite.csproj",
     ".\Haondt.Web\Haondt.Web.csproj",

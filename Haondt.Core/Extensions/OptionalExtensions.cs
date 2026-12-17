@@ -96,6 +96,26 @@ namespace Haondt.Core.Extensions
         public static Optional<T2> Bind<T1, T2>(this Optional<T1> optional, Func<T1, Optional<T2>> projection) where T1 : notnull where T2 : notnull =>
             optional.TryGetValue(out var value) ? projection(value) : new();
 
+        public static Optional<T> IfHasValue<T>(this Optional<T> optional, Action<T> action) where T : notnull
+        {
+            if (optional.TryGetValue(out var value))
+                action(value);
+            return optional;
+        }
+        public static Optional<T> IfHasValue<T, T2>(this Optional<T> optional, Func<T, T2> action) where T : notnull
+        {
+            if (optional.TryGetValue(out var value))
+                action(value);
+            return optional;
+        }
+
+        public static Optional<T> IfEmpty<T>(this Optional<T> optional, Action action) where T : notnull
+        {
+            if (!optional.HasValue)
+                action();
+            return optional;
+        }
+
     }
 
     // hack to avoid method signature conflicts

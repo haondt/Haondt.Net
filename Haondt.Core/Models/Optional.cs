@@ -38,6 +38,12 @@ namespace Haondt.Core.Models
 
         }
 
+        public void Deconstruct(out bool hasValue, out T? value)
+        {
+            hasValue = HasValue;
+            value = _value;
+        }
+
         public bool TryGetValue([NotNullWhen(true)] out T? value)
         {
             value = _value;

@@ -1,0 +1,25 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Folder Name="/test/">
+    <Project Path="Haondt.Core.Tests/Haondt.Core.Tests.csproj" />
+    <Project Path="Haondt.Identity.Tests/Haondt.Identity.Tests.csproj" />
+    <Project Path="Haondt.Json.Tests/Haondt.Json.Tests.csproj" />
+    <Project Path="Haondt.Persistence.Tests/Haondt.Persistence.Tests.csproj" />
+  </Folder>
+  <Project Path="Haondt.Core/Haondt.Core.csproj" />
+  <Project Path="Haondt.Identity/Haondt.Identity.csproj" />
+  <Project Path="Haondt.Json/Haondt.Json.csproj" />
+  <Project Path="Haondt.Persistence.EntityFrameworkCore/Haondt.Persistence.EntityFrameworkCore.csproj" />
+  <Project Path="Haondt.Persistence.Postgresql/Haondt.Persistence.Postgresql.csproj" />
+  <Project Path="Haondt.Persistence.Sqlite/Haondt.Persistence.Sqlite.csproj" />
+  <Project Path="Haondt.Persistence/Haondt.Persistence.csproj" />
+  <Project Path="Haondt.Web.BulmaCSS/Haondt.Web.BulmaCSS.csproj" />
+  <Project Path="Haondt.Web.Core/Haondt.Web.Core.csproj" />
+  <Project Path="Haondt.Web.Demo.UI/Haondt.Web.Demo.UI.csproj" />
+  <Project Path="Haondt.Web.Demo/Haondt.Web.Demo.csproj" />
+  <Project Path="Haondt.Web.HaondtUI/Haondt.Web.HaondtUI.csproj" />
+  <Project Path="Haondt.Web.Kallisto/Haondt.Net.Haondt.Web.Kallisto.csproj" />
+  <Project Path="Haondt.Web/Haondt.Web.csproj" />
+</Solution>
