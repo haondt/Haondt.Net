@@ -9,7 +9,7 @@ builder.Services.AddControllers();
 builder.Configuration.AddEnvironmentVariables();
 
 builder.Services
-    .AddHaondtWebServices(builder.Configuration)
+    .AddHaondtWeb(builder.Configuration)
     .UseBulmaCSS(builder.Configuration)
     .AddHaondtWebDemoUI();
 

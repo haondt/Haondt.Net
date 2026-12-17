@@ -7,10 +7,11 @@ tasks:
       - csproj: ./Haondt.Json/Haondt.Json.csproj
       - csproj: ./Haondt.Identity/Haondt.Identity.csproj
       - csproj: ./Haondt.Persistence/Haondt.Persistence.csproj
+      - csproj: ./Haondt.Web.HaondtUI/Haondt.Web.HaondtUI.csproj
       - csproj: ./Haondt.Web.BulmaCSS/Haondt.Web.BulmaCSS.csproj
+      - csproj: ./Haondt.Web.Htmx/Haondt.Web.Htmx.csproj
       - csproj: ./Haondt.Web/Haondt.Web.csproj
       - csproj: ./Haondt.Web.Core/Haondt.Web.Core.csproj
-      - csproj: ./Haondt.Persistence.MongoDb/Haondt.Persistence.MongoDb.csproj
       - csproj: ./Haondt.Persistence.Postgresql/Haondt.Persistence.Postgresql.csproj
       - csproj: ./Haondt.Persistence.Sqlite/Haondt.Persistence.Sqlite.csproj
       - csproj: ./Haondt.Persistence.EntityFrameworkCore/Haondt.Persistence.EntityFrameworkCore.csproj

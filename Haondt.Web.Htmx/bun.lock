@@ -4,8 +4,8 @@
   "workspaces": {
     "": {
       "dependencies": {
-        "htmx.org": "^2.0.10",
-        "hyperscript.org": "^0.9.93",
+        "htmx.org": "^4.0.2",
+        "hyperscript.org": "^0.9.94",
       },
       "devDependencies": {
         "@types/bun": "latest",
@@ -19,9 +19,9 @@
 
     "bun-types": ["bun-types@1.3.14", "", { "dependencies": { "@types/node": "*" } }, "sha512-4N0ig0fEomHt5R0KCFWjovxow98rIoRwKolrYdCcknNwMekCXRnWEUvgu5soYV8QXtVsrUD8B95MBOZGPvr6KQ=="],
 
-    "htmx.org": ["htmx.org@2.0.10", "", {}, "sha512-kdeJe7ZVwaS6QMz/ebBIVtZdpwen6L0OQ5GOhPV9MKBb196TCZeZu4yA7ZIQsaLKv7EpXz+So7KSXNuHXhj7Cw=="],
+    "htmx.org": ["htmx.org@4.0.2", "", { "bin": { "upgrade-check": "dist/scripts/upgrade-check.js" } }, "sha512-rt+yUQwgQXLhpMZQZmT97vP9wiThqfTyxsPy60WntlQHKyS0o4uBCbcdNWOTh6n5LCCPuI8WYSQedP1K7xaQlQ=="],
 
-    "hyperscript.org": ["hyperscript.org@0.9.93", "", { "bin": { "hyperscript.org": "dist/platform/node-hyperscript.js" } }, "sha512-9Lr9SisBgUW5AjeTekwXErZJLlnFFfq8BiXDzaMGpmX8MA64XdSM3MFYDaWsSFj/ALxeWwtteVgWobKn8DYIkA=="],
+    "hyperscript.org": ["hyperscript.org@0.9.94", "", { "bin": { "hyperscript.org": "dist/platform/node-hyperscript.js" } }, "sha512-CCT9n8NQQtHVcJ4gPIDm5Ur6ix7vE0aoyaGSRivZjC59pyWrZUF85muWtyh0HVdAXJ1kve3BCTv8Ath3tAS3AQ=="],
 
     "undici-types": ["undici-types@8.3.0", "", {}, "sha512-j375ScV60dom+YkPFIfTLcOiPxkN/buHz5GobjLhixFuANaNs3C9l4GmrWqejgXWJ7BbJcFYpTEUkS1Ge8bpZQ=="],
   }

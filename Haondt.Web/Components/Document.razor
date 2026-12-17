@@ -3,7 +3,6 @@
 @using Haondt.Web.Services
 @using Microsoft.Extensions.Options
 @inject IEnumerable<IHeadEntryDescriptor> HeadEntries
-@inject IOptions<HtmxOptions> HtmxOptions
 
 @code {
 
@@ -14,11 +13,6 @@
 
     protected Dictionary<string, object> _bodyAttributes = [];
 
-    protected override void OnInitialized()
-    {
-        if (HtmxOptions.Value.Extensions.Count > 0)
-            _bodyAttributes["hx-ext"] = string.Join(',', HtmxOptions.Value.Extensions);
-    }
 }
 
 <!DOCTYPE html>

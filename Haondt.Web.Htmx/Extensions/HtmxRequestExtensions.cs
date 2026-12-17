@@ -1,6 +1,7 @@
 ﻿using Haondt.Core.Extensions;
+using Haondt.Web.Core.Extensions;
 using Haondt.Web.Core.Http;
-namespace Haondt.Web.Core.Extensions
+namespace Haondt.Web.Htmx.Extensions
 {
     public static class HtmxRequestExtensions
     {

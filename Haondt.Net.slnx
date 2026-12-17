@@ -20,6 +20,7 @@
   <Project Path="Haondt.Web.Demo.UI/Haondt.Web.Demo.UI.csproj" />
   <Project Path="Haondt.Web.Demo/Haondt.Web.Demo.csproj" />
   <Project Path="Haondt.Web.HaondtUI/Haondt.Web.HaondtUI.csproj" />
+  <Project Path="Haondt.Web.Htmx/Haondt.Net.Web.Htmx.csproj" />
   <Project Path="Haondt.Web.Kallisto/Haondt.Net.Haondt.Web.Kallisto.csproj" />
   <Project Path="Haondt.Web/Haondt.Web.csproj" />
 </Solution>

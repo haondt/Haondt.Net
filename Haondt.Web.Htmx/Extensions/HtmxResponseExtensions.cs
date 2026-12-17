@@ -1,7 +1,7 @@
 ﻿using Haondt.Web.Core.Http;
 using Newtonsoft.Json;
 
-namespace Haondt.Web.Core.Extensions
+namespace Haondt.Web.Htmx.Extensions
 {
     public static class HtmxResponseExtensions
     {
@@ -12,144 +12,12 @@ namespace Haondt.Web.Core.Extensions
         private const string HX_LOCATION = "HX-Location";
         private const string HX_TRIGGER = "HX-Trigger";
         private const string HX_REDIRECT = "HX-Redirect";
-        private const string HX_TRIGGER_AFTER_SETTLE = "HX-Trigger-After-Settle";
-        private const string HX_TRIGGER_AFTER_SWAP = "HX-Trigger-After-Swap";
-
-        /// <summary>
-        /// Trigger events after the <a href="https://htmx.org/docs/#request-operations">settling step</a>
-        /// </summary>
-        /// <remarks>
-        /// <a href="https://htmx.org/headers/hx-trigger/"/>
-        /// </remarks>
-        /// <param name="responseData"></param>
-        /// <param name="event">event to trigger</param>
-        /// <param name="body">event details</param>
-        /// <param name="target">target a different element with the event</param>
-        /// <returns></returns>
-        public static IResponseData HxTriggerAfterSettle(this IResponseData responseData,
-            string @event,
-            string? body = null,
-            string? target = null)
-        {
-            return HxTriggerAfterSettle(responseData, @event, new Dictionary<string, string> { { "value", body ?? "" } }, target);
-        }
-
-        /// <summary>
-        /// Trigger events after the <a href="https://htmx.org/docs/#request-operations">settling step</a>
-        /// </summary>
-        /// <remarks>
-        /// <a href="https://htmx.org/headers/hx-trigger/"/>
-        /// </remarks>
-        /// <param name="responseData"></param>
-        /// <param name="event">event to trigger</param>
-        /// <param name="body">event details</param>
-        /// <param name="target">target a different element with the event</param>
-        /// <returns></returns>
-        public static IResponseData HxTriggerAfterSettle(this IResponseData responseData,
-            string @event,
-            Dictionary<string, string> body,
-            string? target = null)
-        {
-            foreach (var key in body.Keys)
-                if ("target".Equals(key, StringComparison.OrdinalIgnoreCase))
-                    throw new ArgumentException($"Cannot use key {key}, \"target\" is a reserved keyword");
-
-            return responseData.ReplaceHeader(HX_TRIGGER_AFTER_SETTLE, existing =>
-            {
-                Dictionary<string, Dictionary<string, string>> existingPayload;
-                if (existing.Length > 0 && existing[0] != null)
-                {
-                    try
-                    {
-                        existingPayload = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(existing[0]!)
-                            ?? new();
-                    }
-                    catch
-                    {
-                        existingPayload = new();
-                    }
-                }
-                else
-                    existingPayload = new();
-
-                existingPayload[@event] = body ?? new();
-                if (target != null)
-                    existingPayload[@event]["target"] = target;
-
-                return JsonConvert.SerializeObject(existingPayload);
-            });
-        }
-
-        /// <summary>
-        /// Trigger events after the <a href="https://htmx.org/docs/#request-operations">swap step</a>
-        /// </summary>
-        /// <remarks>
-        /// <a href="https://htmx.org/headers/hx-trigger/"/>
-        /// </remarks>
-        /// <param name="responseData"></param>
-        /// <param name="event">event to trigger</param>
-        /// <param name="body">event details</param>
-        /// <param name="target">target a different element with the event</param>
-        /// <returns></returns>
-        public static IResponseData HxTriggerAfterSwap(this IResponseData responseData,
-            string @event,
-            string? body = null,
-            string? target = null)
-        {
-            return HxTriggerAfterSwap(responseData, @event, new Dictionary<string, string> { { "value", body ?? "" } }, target);
-        }
-
-        /// <summary>
-        /// Trigger events after the <a href="https://htmx.org/docs/#request-operations">swap step</a>
-        /// </summary>
-        /// <remarks>
-        /// <a href="https://htmx.org/headers/hx-trigger/"/>
-        /// </remarks>
-        /// <param name="responseData"></param>
-        /// <param name="event">event to trigger</param>
-        /// <param name="body">event details</param>
-        /// <param name="target">target a different element with the event</param>
-        /// <returns></returns>
-        public static IResponseData HxTriggerAfterSwap(this IResponseData responseData,
-            string @event,
-            Dictionary<string, string> body,
-            string? target = null)
-        {
-            foreach (var key in body.Keys)
-                if ("target".Equals(key, StringComparison.OrdinalIgnoreCase))
-                    throw new ArgumentException($"Cannot use key {key}, \"target\" is a reserved keyword");
-
-            return responseData.ReplaceHeader(HX_TRIGGER_AFTER_SWAP, existing =>
-            {
-                Dictionary<string, Dictionary<string, string>> existingPayload;
-                if (existing.Length > 0 && existing[0] != null)
-                {
-                    try
-                    {
-                        existingPayload = JsonConvert.DeserializeObject<Dictionary<string, Dictionary<string, string>>>(existing[0]!)
-                            ?? new();
-                    }
-                    catch
-                    {
-                        existingPayload = new();
-                    }
-                }
-                else
-                    existingPayload = new();
-
-                existingPayload[@event] = body ?? new();
-                if (target != null)
-                    existingPayload[@event]["target"] = target;
-
-                return JsonConvert.SerializeObject(existingPayload);
-            });
-        }
 
         /// <summary>
         /// Trigger a client side redirection to a new url that will do a full reload of the whole page.
         /// </summary>
         /// <remarks>
-        /// <a href="https://htmx.org/headers/hx-redirect"/>
+        /// <a href="https://four.htmx.org/headers/hx-redirect"/>
         /// </remarks>
         /// <param name="responseData"></param>
         /// <param name="url">url to redirect to</param>
@@ -165,7 +33,7 @@ namespace Haondt.Web.Core.Extensions
         /// This creates a new history entry, allowing navigation with the browser’s back and forward buttons.
         /// </summary>
         /// <remarks>
-        /// <a href="https://htmx.org/headers/hx-push-url/"/>
+        /// <a href="https://four.htmx.org/headers/hx-push-url/"/>
         /// </remarks>
         /// <param name="responseData"></param>
         /// <param name="url">may be a relative or absolute url, or "false", which prevents the browser's history from being updated.</param>
@@ -179,7 +47,7 @@ namespace Haondt.Web.Core.Extensions
         /// Trigger client side actions on the target element within a response to htmx.
         /// </summary>
         /// <remarks>
-        /// <a href="https://htmx.org/headers/hx-trigger/"/>
+        /// <a href="https://four.htmx.org/headers/hx-trigger/"/>
         /// </remarks>
         /// <param name="responseData"></param>
         /// <param name="event">event to trigger</param>
@@ -198,7 +66,7 @@ namespace Haondt.Web.Core.Extensions
         /// Trigger client side actions on the target element within a response to htmx.
         /// </summary>
         /// <remarks>
-        /// <a href="https://htmx.org/headers/hx-trigger/"/>
+        /// <a href="https://four.htmx.org/headers/hx-trigger/"/>
         /// </remarks>
         /// <param name="responseData"></param>
         /// <param name="event">event to trigger</param>
@@ -297,7 +165,7 @@ namespace Haondt.Web.Core.Extensions
         /// </summary>
         /// <param name="method">default is "innerHTML"</param>
         /// <remarks>
-        /// <a href="https://htmx.org/attributes/hx-swap/"/>
+        /// <a href="https://four.htmx.org/attributes/hx-swap/"/>
         /// </remarks>
         /// <param name="responseData"></param>
         /// <returns></returns>
@@ -310,7 +178,7 @@ namespace Haondt.Web.Core.Extensions
         /// Specifies the target element to be swapped.
         /// </summary>
         /// <remarks>
-        /// <a href="https://htmx.org/attributes/hx-target/"/>
+        /// <a href="https://four.htmx.org/attributes/hx-target/"/>
         /// </remarks>
         /// <param name="responseData"></param>
         /// <param name="target">this or [closest|find|next|previous] &lt;css selector&gt;</param>
@@ -325,7 +193,7 @@ namespace Haondt.Web.Core.Extensions
         /// Overrides an existing hx-select on the triggering element
         /// </summary>
         /// <remarks>
-        /// <a href="https://htmx.org/attributes/hx-select/"/>
+        /// <a href="https://four.htmx.org/attributes/hx-select/"/>
         /// </remarks>
         /// <param name="responseData"></param>
         /// <param name="selector">css query selector to run on the response</param>

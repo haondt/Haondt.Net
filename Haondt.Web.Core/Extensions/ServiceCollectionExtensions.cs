@@ -4,7 +4,7 @@ namespace Haondt.Web.Core.Extensions
 {
     public static class ServiceCollectionExtensions
     {
-        public static IServiceCollection AddHaondtWebCoreServices(this IServiceCollection services)
+        public static IServiceCollection AddHaondtWebCore(this IServiceCollection services)
         {
             services.AddHttpContextAccessor();
             services.AddSingleton<IExceptionActionResultFactory, ExceptionActionResultFactory>();

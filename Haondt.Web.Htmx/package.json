@@ -3,7 +3,7 @@
     "@types/bun": "latest"
   },
   "dependencies": {
-    "htmx.org": "^2.0.10",
-    "hyperscript.org": "^0.9.93"
+    "htmx.org": "^4.0.2",
+    "hyperscript.org": "^0.9.94"
   }
 }

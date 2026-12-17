@@ -1,0 +1,16 @@
+@using Haondt.Web.Components
+@using Haondt.Web.Htmx.Services
+@using Microsoft.Extensions.Options
+@inject IOptions<HtmxOptions> HtmxOptions
+@inherits Document
+
+@code {
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        if (HtmxOptions.Value.Extensions.Count > 0)
+            _bodyAttributes["hx-ext"] = string.Join(',', HtmxOptions.Value.Extensions);
+    }
+}
+

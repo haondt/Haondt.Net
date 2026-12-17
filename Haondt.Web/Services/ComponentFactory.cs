@@ -8,10 +8,10 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Haondt.Web.Services
 {
-    public class ComponentFactory(
-        IHttpContextAccessor httpContext,
-        ILayoutComponentFactory layoutFactory) : IComponentFactory
+    public class ComponentFactory(IHttpContextAccessor httpContext) : IComponentFactory
     {
+        protected IHttpContextAccessor _httpContext = httpContext;
+
         public Task<IResult> RenderComponentAsync<T>(IRequestData? requestData = null, IResponseData? responseData = null) where T : IComponent, new()
         {
             return RenderComponentAsync<T>(new T(), requestData, responseData);
@@ -27,23 +27,21 @@ namespace Haondt.Web.Services
             return RenderComponentAsync(component, component.GetType(), requestData, responseData);
         }
 
-        protected virtual IComponent EmbedLayoutIntoPage(IComponent layout)
+        protected virtual IComponent EmbedComponentIntoDocument(IComponent component)
         {
-            return new Page { Content = layout };
+            return new Document { Content = component };
         }
 
         public virtual async Task<IResult> RenderComponentAsync(IComponent component, Type componentType, IRequestData? requestData = null, IResponseData? responseData = null)
         {
-            var request = requestData ?? httpContext.HttpContext?.Request.AsRequestData() ?? throw new ArgumentNullException(nameof(requestData));
-            var response = responseData ?? httpContext.HttpContext?.Response.AsResponseData() ?? throw new ArgumentNullException(nameof(responseData));
+            var request = requestData ?? _httpContext.HttpContext?.Request.AsRequestData() ?? throw new ArgumentNullException(nameof(requestData));
+            var response = responseData ?? _httpContext.HttpContext?.Response.AsResponseData() ?? throw new ArgumentNullException(nameof(responseData));
 
-            if (!request.IsHxRequest() && componentType.GetCustomAttributes(typeof(RenderPageAttribute), false).Length != 0)
+            if (componentType.GetCustomAttributes(typeof(RenderPageAttribute), false).Length != 0)
             {
-                component = await layoutFactory.GetLayoutAsync(component);
-                component = EmbedLayoutIntoPage(component);
+                component = EmbedComponentIntoDocument(component);
                 componentType = component.GetType();
             }
-
 
             var rootComponent = new RootComponent
             {
