@@ -2,15 +2,20 @@
 @using Haondt.Web.Htmx.Services
 @using Microsoft.Extensions.Options
 @inject IOptions<HtmxOptions> HtmxOptions
-@inherits Document
 
 @code {
+    [Parameter, EditorRequired]
+    public required IComponent Content { get; set; }
+
+    [Parameter]
+    public Dictionary<string, object> BodyAttributes { get; set; } = [];
 
     protected override void OnInitialized()
     {
-        base.OnInitialized();
         if (HtmxOptions.Value.Extensions.Count > 0)
-            _bodyAttributes["hx-ext"] = string.Join(',', HtmxOptions.Value.Extensions);
+            BodyAttributes["hx-ext"] = string.Join(',', HtmxOptions.Value.Extensions);
+        base.OnInitialized();
     }
 }
 
+<Document Content="@Content" BodyAttributes="@BodyAttributes" />

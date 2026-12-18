@@ -8,9 +8,10 @@ using Microsoft.AspNetCore.Http.HttpResults;
 
 namespace Haondt.Web.Services
 {
-    public class ComponentFactory(IHttpContextAccessor httpContext) : IComponentFactory
+    public class ComponentFactory(IHttpContextAccessor httpContext, IEnumerable<IComponentMiddleware> middlewares) : IComponentFactory
     {
-        protected IHttpContextAccessor _httpContext = httpContext;
+        private readonly IComponentMiddleware[] _middlewares = middlewares.ToArray();
+        private readonly IComponentMiddleware[] _middlewaresReversed = middlewares.Reverse().ToArray();
 
         public Task<IResult> RenderComponentAsync<T>(IRequestData? requestData = null, IResponseData? responseData = null) where T : IComponent, new()
         {
@@ -27,19 +28,27 @@ namespace Haondt.Web.Services
             return RenderComponentAsync(component, component.GetType(), requestData, responseData);
         }
 
-        protected virtual IComponent EmbedComponentIntoDocument(IComponent component)
+        public virtual Task<IResult> RenderComponentAsync(IComponent component, Type componentType, IRequestData? requestData = null, IResponseData? responseData = null)
         {
-            return new Document { Content = component };
-        }
+            var request = requestData ?? httpContext.HttpContext?.Request.AsRequestData() ?? throw new ArgumentNullException(nameof(requestData));
+            var response = responseData ?? httpContext.HttpContext?.Response.AsResponseData() ?? throw new ArgumentNullException(nameof(responseData));
 
-        public virtual async Task<IResult> RenderComponentAsync(IComponent component, Type componentType, IRequestData? requestData = null, IResponseData? responseData = null)
-        {
-            var request = requestData ?? _httpContext.HttpContext?.Request.AsRequestData() ?? throw new ArgumentNullException(nameof(requestData));
-            var response = responseData ?? _httpContext.HttpContext?.Response.AsResponseData() ?? throw new ArgumentNullException(nameof(responseData));
-
-            if (componentType.GetCustomAttributes(typeof(RenderPageAttribute), false).Length != 0)
+            var context = new RenderContext
             {
-                component = EmbedComponentIntoDocument(component);
+                Request = request,
+                Response = response,
+                ShouldEmbedComponentIntoDocument = componentType.GetCustomAttributes(typeof(RenderPageAttribute), false).Length != 0,
+                EmbedComponentIntoDocument = c => new Document { Content = c }
+            };
+            foreach (var middleware in _middlewares)
+                middleware.OnCreateContext(context);
+
+            foreach (var middleware in _middlewaresReversed)
+                (component, componentType) = middleware.OnRenderComponent(context, component, componentType);
+
+            if (context.ShouldEmbedComponentIntoDocument)
+            {
+                component = context.EmbedComponentIntoDocument(component);
                 componentType = component.GetType();
             }
 
@@ -51,7 +60,7 @@ namespace Haondt.Web.Services
                 Type = componentType,
             };
 
-            return new RazorComponentResult<RootComponent>(rootComponent.ToDictionary());
+            return Task.FromResult<IResult>(new RazorComponentResult<RootComponent>(rootComponent.ToDictionary()));
         }
     }
 }

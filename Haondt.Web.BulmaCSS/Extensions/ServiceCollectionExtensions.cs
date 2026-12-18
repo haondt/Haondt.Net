@@ -17,7 +17,7 @@ namespace Haondt.Web.BulmaCSS.Extensions
 
         public static IServiceCollection AddBulmaCSSServices(this IServiceCollection services, IConfiguration configuration)
         {
-            services.AddSingleton<ILayoutComponentFactory, BulmaCSSLayoutComponentFactory>();
+            services.AddSingleton<IComponentMiddleware, BulmaCSSComponentMiddleware>();
             return services;
         }
 

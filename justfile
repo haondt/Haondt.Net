@@ -1,8 +1,8 @@
 clean:
     dotnet clean
 
-build:
-    dotnet build
+build project="":
+    dotnet build {{project}}
 
 rebuild: clean build
 
@@ -61,13 +61,13 @@ pack:
 
     echo "All projects have been packed and copied to {{local_nuget_dir}}."
 
-[arg('target', pattern='web-demo|tbd')]
+[arg('target', pattern='Haondt\.Web\.Demo|tbd')]
 [arg('reload', short='r', long="hot-reload", value='')]
-watch target='web-demo' reload='--no-hot-reload':
+watch target='Haondt.Web.Demo' reload='--no-hot-reload':
     DOTNET_WATCH_SUPPRESS_EMOJIS=1 \
         dotnet watch --non-interactive --project \
         {{
-            if target == "web-demo" { "Haondt.Web.Demo/Haondt.Web.Demo.csproj" }
+            if target == "Haondt.Web.Demo" { "Haondt.Web.Demo/Haondt.Web.Demo.csproj" }
             else { "tbd" }
         }} \
         {{ reload }}

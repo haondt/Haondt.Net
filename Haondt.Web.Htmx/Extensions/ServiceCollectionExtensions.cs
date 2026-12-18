@@ -9,7 +9,7 @@ namespace Haondt.Web.Htmx.Extensions
 {
     public static class ServiceCollectionExtensions
     {
-        public static IServiceCollection AddHaondtWebHtmx(this IServiceCollection services, IConfiguration configuration, Action<HtmxOptions> configureOptions)
+        public static IServiceCollection UseHtmx(this IServiceCollection services, IConfiguration configuration, Action<HtmxOptions> configureOptions)
         {
 
             var options = new HtmxOptions();
@@ -31,14 +31,14 @@ namespace Haondt.Web.Htmx.Extensions
                 });
 
 
-            services.AddSingleton<IComponentFactory, HtmxComponentFactory>();
+            services.AddSingleton<IComponentMiddleware, HtmxComponentMiddleware>();
 
             return services;
         }
 
-        public static IServiceCollection AddHaondtWebHtmx(this IServiceCollection services, IConfiguration configuration)
+        public static IServiceCollection UseHtmx(this IServiceCollection services, IConfiguration configuration)
         {
-            return services.AddHaondtWebHtmx(configuration, _ => { });
+            return services.UseHtmx(configuration, _ => { });
         }
     }
 }

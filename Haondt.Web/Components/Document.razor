@@ -9,10 +9,10 @@
     [Parameter, EditorRequired]
     public required IComponent Content { get; set; }
 
+    [Parameter]
+    public Dictionary<string, object> BodyAttributes { get; set; } = [];
+
     protected string MetaViewportContent => "width=device-width, initial-scale=1, viewport-fit=cover";
-
-    protected Dictionary<string, object> _bodyAttributes = [];
-
 }
 
 <!DOCTYPE html>
@@ -24,7 +24,7 @@
         <text>@((MarkupString)headEntry.Render())</text>
     }
     </head>
-    <body @attributes="_bodyAttributes">
+    <body @attributes="@BodyAttributes">
         <ObjectComponent Component="Content"/>
     </body>
 </html>

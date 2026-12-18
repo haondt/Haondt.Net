@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Haondt.Web.BulmaCSS\Haondt.Web.BulmaCSS.csproj" />
+    <ProjectReference Include="..\Haondt.Web.Htmx\Haondt.Web.Htmx.csproj" />
     <ProjectReference Include="..\Haondt.Web.Core\Haondt.Web.Core.csproj" />
     <ProjectReference Include="..\Haondt.Web.Demo.UI\Haondt.Web.Demo.UI.csproj" />
     <ProjectReference Include="..\Haondt.Web\Haondt.Web.csproj" />
