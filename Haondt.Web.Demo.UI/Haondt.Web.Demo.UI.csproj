@@ -14,7 +14,7 @@
 
 
   <ItemGroup>
-    <ProjectReference Include="..\Haondt.Web.BulmaCSS\Haondt.Web.BulmaCSS.csproj" />
+    <ProjectReference Include="..\Haondt.Web.Kallisto\Haondt.Web.Kallisto.csproj" />
     <ProjectReference Include="..\Haondt.Web\Haondt.Web.csproj" />
   </ItemGroup>
 

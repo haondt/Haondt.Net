@@ -1,4 +1,5 @@
-﻿using Haondt.Web.Components;
+﻿using Haondt.Core.Extensions;
+using Haondt.Web.Components;
 using Haondt.Web.Core.Attributes;
 using Haondt.Web.Core.Extensions;
 using Haondt.Web.Core.Http;
@@ -33,12 +34,14 @@ namespace Haondt.Web.Services
             var request = requestData ?? httpContext.HttpContext?.Request.AsRequestData() ?? throw new ArgumentNullException(nameof(requestData));
             var response = responseData ?? httpContext.HttpContext?.Response.AsResponseData() ?? throw new ArgumentNullException(nameof(responseData));
 
+            var renderDocumentAttribute = componentType.GetCustomAttributes(typeof(RenderDocumentAttribute), false).FirstOrDefault().AsOptional().Map(a => (RenderDocumentAttribute)a);
             var context = new RenderContext
             {
                 Request = request,
                 Response = response,
-                ShouldEmbedComponentIntoDocument = componentType.GetCustomAttributes(typeof(RenderDocumentAttribute), false).Length != 0,
-                EmbedComponentIntoDocument = c => new Document { Content = c }
+                RenderDocumentAttribute = renderDocumentAttribute,
+                ShouldEmbedComponentIntoDocument = renderDocumentAttribute.HasValue,
+                EmbedComponentIntoDocument = c => new Document { Content = c, Title = renderDocumentAttribute.Bind(a => a.Title.AsOptional()) }
             };
             foreach (var middleware in _middlewares)
                 middleware.OnCreateContext(context);

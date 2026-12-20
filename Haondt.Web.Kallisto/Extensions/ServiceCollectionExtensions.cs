@@ -1,4 +1,6 @@
-﻿using Haondt.Web.Extensions;
+﻿using Haondt.Web.Core.Models;
+using Haondt.Web.Extensions;
+using Haondt.Web.Kallisto.Models;
 using Haondt.Web.Kallisto.Services;
 using Haondt.Web.Services;
 using Microsoft.Extensions.Configuration;
@@ -21,8 +23,18 @@ namespace Haondt.Web.Kallisto.Extensions
 
             services.AddScoped<IHeadEntryDescriptor>(_ => new StyleSheetDescriptor
             {
-                Uri = options.KallistoScriptUriBase + "kallisto.min.css"
+                Uri = options.KallistoScriptUriBase + KallistoStylesheets.Kallisto
             });
+            if (options.Theme.TryGetValue(out var theme))
+                services.AddScoped<IHeadEntryDescriptor>(_ => new StyleSheetDescriptor
+                {
+                    Uri = options.KallistoScriptUriBase + KallistoStylesheets.Theme(theme)
+                });
+            foreach (var stylesheet in options.AdditionalStylesheets)
+                services.AddScoped<IHeadEntryDescriptor>(_ => new StyleSheetDescriptor
+                {
+                    Uri = options.KallistoScriptUriBase + stylesheet
+                });
             services.AddScoped<IHeadEntryDescriptor>(_ => new ScriptDescriptor
             {
                 Uri = options.KallistoScriptUriBase + "kallisto.min.js"

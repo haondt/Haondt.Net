@@ -1,5 +1,4 @@
-﻿using Haondt.Web.BulmaCSS.Components;
-using Haondt.Web.Core.Controllers;
+﻿using Haondt.Web.Core.Controllers;
 using Haondt.Web.Demo.UI.Components;
 using Haondt.Web.Services;
 using Microsoft.AspNetCore.Http;
@@ -15,15 +14,15 @@ namespace Haondt.Web.Demo.UI.Controllers
             return await componentFactory.RenderComponentAsync<Home>();
         }
 
-        [Route("toast")]
-        public async Task<IResult> GetToast()
-        {
-            return await componentFactory.RenderComponentAsync(new Toast
-            {
-                Message = "hello from demo!",
-                Title = "Greeting"
-            });
-        }
+        // [Route("toast")]
+        // public async Task<IResult> GetToast()
+        // {
+        //     return await componentFactory.RenderComponentAsync(new Toast
+        //     {
+        //         Message = "hello from demo!",
+        //         Title = "Greeting"
+        //     });
+        // }
     }
 }
 

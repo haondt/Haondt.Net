@@ -1,7 +1,7 @@
 ﻿@using Haondt.Web.Core.Attributes
 @using Haondt.Web.Core.Extensions
 @using Haondt.Web.Core.Http
-@attribute [RenderDocument]
+@attribute [RenderDocument(Title = "Demo Site")]
 @code {
     [CascadingParameter]
     public IResponseData Response { get; set; } = default!;
@@ -15,8 +15,6 @@
     }
 }
 
-<h1 class="title">Hello From Home Page!</h1>
-<p class="subtitle">I am now using <strong>Bulma</strong>!</p>
-<button class="button" hx-post="/home/toast" hx-swap="none">Click me!</button>
-
-<title hx-swap-oob="outerHTML;title">Demo Site</title>
+<h1 class="demo-title">Hello From Home Page!</h1>
+<p class="subtitle">I am now using <strong>Kallisto</strong>!</p>
+<KButton Color="ButtonColor.Primary" HxPost="/home/toast" HxSwap="none">Click me!</KButton>

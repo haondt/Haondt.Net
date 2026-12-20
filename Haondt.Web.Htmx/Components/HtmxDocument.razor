@@ -1,3 +1,4 @@
+@using Haondt.Core.Models
 @using Haondt.Web.Components
 @using Haondt.Web.Htmx.Services
 @using Microsoft.Extensions.Options
@@ -6,6 +7,9 @@
 @code {
     [Parameter, EditorRequired]
     public required IComponent Content { get; set; }
+
+    [Parameter]
+    public Optional<string> Title { get; set; }
 
     [Parameter]
     public Dictionary<string, object> BodyAttributes { get; set; } = [];
@@ -18,4 +22,4 @@
     }
 }
 
-<Document Content="@Content" BodyAttributes="@BodyAttributes" />
+<Document Title="@Title" Content="@Content" BodyAttributes="@BodyAttributes" />

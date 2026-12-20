@@ -10,6 +10,9 @@
     public required IComponent Content { get; set; }
 
     [Parameter]
+    public Optional<string> Title { get; set; }
+
+    [Parameter]
     public Dictionary<string, object> BodyAttributes { get; set; } = [];
 
     protected string MetaViewportContent => "width=device-width, initial-scale=1, viewport-fit=cover";
@@ -19,6 +22,10 @@
 <html lang="en">
     <head>
         <meta charset="utf-8" name="viewport" content="@MetaViewportContent">
+        @if(Title.TryGetValue(out var title))
+        {
+            <title>@title</title>
+        }
     @foreach(var headEntry in HeadEntries)
     {
         <text>@((MarkupString)headEntry.Render())</text>
