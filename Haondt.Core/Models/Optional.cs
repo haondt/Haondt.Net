@@ -2,6 +2,14 @@
 
 namespace Haondt.Core.Models
 {
+    public static class Optional
+    {
+        private static bool IsOptionalInternal(Type type) =>
+            type.IsGenericType && type.GetGenericTypeDefinition() == typeof(Optional<>);
+        public static bool IsOptional(Type type) =>
+            IsOptionalInternal(type) || (Nullable.GetUnderlyingType(type) is Type underlyingType && IsOptionalInternal(underlyingType));
+    }
+
     public readonly struct Optional<T> where T : notnull
     {
         private readonly T _value;

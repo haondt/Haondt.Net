@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <IsPackable>true</IsPackable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AutoFixture.Xunit3" Version="4.19.0" />
+        <PackageReference Include="Microsoft.Extensions.Configuration" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Configuration" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="10.0.16" />
+        <PackageReference Include="Microsoft.Extensions.Options" Version="10.0.16" />
+        <PackageReference Include="xunit.v3.extensibility.core" Version="4.0.4" />
+    </ItemGroup>
+</Project>

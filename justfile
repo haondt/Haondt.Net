@@ -6,8 +6,10 @@ build project="":
 
 rebuild: clean build
 
-test:
-    dotnet test
+[arg("build", short="b", long="build", value='')]
+test build='--no-build':
+    dotnet test {{build}}
+
 
 local_nuget_dir := "$HOME/packages/nuget"
 
@@ -22,6 +24,8 @@ pack:
         "Haondt.Persistence/Haondt.Persistence.csproj"
         "Haondt.Persistence.Postgresql/Haondt.Persistence.Postgresql.csproj"
         "Haondt.Persistence.Sqlite/Haondt.Persistence.Sqlite.csproj"
+        "Haondt.Orleans.Testing/Haondt.Orleans.Testing.csproj"
+        "Haondt.Testing/Haondt.Testing.csproj"
         "Haondt.Web/Haondt.Web.csproj"
         "Haondt.Web.Htmx/Haondt.Web.Htmx.csproj"
         "Haondt.Web.HaondtUI/Haondt.Web.HaondtUI.csproj"

@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Haondt.Web\Haondt.Web.csproj" />
+    <ProjectReference Include="..\Haondt.Json\Haondt.Json.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

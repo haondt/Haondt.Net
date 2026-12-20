@@ -1,0 +1,8 @@
+{
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "dependencies": {
+    "@haondt/kallisto": "0.0.1-alpha-main-8537179d"
+  }
+}

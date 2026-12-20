@@ -1,24 +1,14 @@
-﻿using Haondt.Core.Models;
+﻿using System.Reflection;
+using Haondt.Core.Models;
 using Haondt.Identity.StorageKey;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
-using System.Reflection;
 
 namespace Haondt.Json.Converters
 {
     public class GenericOptionalJsonConverter : JsonConverter
     {
-        public override bool CanConvert(Type objectType)
-        {
-            if (objectType.IsGenericType
-                && objectType.GetGenericTypeDefinition() == typeof(Optional<>))
-                return true;
-            if (Nullable.GetUnderlyingType(objectType) is Type underlyingType
-                && underlyingType.IsGenericType
-                && underlyingType.GetGenericTypeDefinition() == typeof(Optional<>))
-                return true;
-            return false;
-        }
+        public override bool CanConvert(Type objectType) => Optional.IsOptional(objectType);
 
         public override object? ReadJson(JsonReader reader, Type objectType, object? existingValue, JsonSerializer serializer)
         {

@@ -9,7 +9,7 @@ namespace Haondt.Web.Core.ModelBinders
         {
             var modelType = bindingContext.ModelMetadata.UnderlyingOrModelType;
 
-            if (!modelType.IsGenericType || modelType.GetGenericTypeDefinition() != typeof(Optional<>))
+            if (!Optional.IsOptional(modelType))
                 return Task.CompletedTask;
 
             var innerType = modelType.GetGenericArguments()[0];

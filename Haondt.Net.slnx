@@ -11,6 +11,7 @@
   <Project Path="Haondt.Core/Haondt.Core.csproj" />
   <Project Path="Haondt.Identity/Haondt.Identity.csproj" />
   <Project Path="Haondt.Json/Haondt.Json.csproj" />
+  <Project Path="Haondt.Orleans.Testing/Haondt.Orleans.Testing.csproj" />
   <Project Path="Haondt.Persistence.EntityFrameworkCore/Haondt.Persistence.EntityFrameworkCore.csproj" />
   <Project Path="Haondt.Persistence.Postgresql/Haondt.Persistence.Postgresql.csproj" />
   <Project Path="Haondt.Persistence.Sqlite/Haondt.Persistence.Sqlite.csproj" />
@@ -21,6 +22,8 @@
   <Project Path="Haondt.Web.Demo/Haondt.Web.Demo.csproj" />
   <Project Path="Haondt.Web.HaondtUI/Haondt.Web.HaondtUI.csproj" />
   <Project Path="Haondt.Web.Htmx/Haondt.Web.Htmx.csproj" />
+  <Project Path="Haondt.Web.Kallisto.Tests/Haondt.Web.Kallisto.Tests.csproj" />
   <Project Path="Haondt.Web.Kallisto/Haondt.Web.Kallisto.csproj" />
   <Project Path="Haondt.Web/Haondt.Web.csproj" />
+  <Project Path="Haondt.Testing/Haondt.Testing.csproj" />
 </Solution>

@@ -19,16 +19,14 @@ namespace Haondt.Web.Htmx.Extensions
 
             services.AddFileExtensionContentType("._hs", "text/hyperscript");
 
-            if (options.HtmxScriptUri.TryGetValue(out var htmxScriptUri))
-                services.AddScoped<IHeadEntryDescriptor>(_ => new ScriptDescriptor
-                {
-                    Uri = htmxScriptUri
-                });
-            if (options.HyperscriptScriptUri.TryGetValue(out var hyperscriptScriptUri))
-                services.AddScoped<IHeadEntryDescriptor>(_ => new ScriptDescriptor
-                {
-                    Uri = hyperscriptScriptUri
-                });
+            services.AddScoped<IHeadEntryDescriptor>(_ => new ScriptDescriptor
+            {
+                Uri = options.HtmxScriptUri
+            });
+            services.AddScoped<IHeadEntryDescriptor>(_ => new ScriptDescriptor
+            {
+                Uri = options.HyperscriptScriptUri
+            });
 
 
             services.AddSingleton<IComponentMiddleware, HtmxComponentMiddleware>();

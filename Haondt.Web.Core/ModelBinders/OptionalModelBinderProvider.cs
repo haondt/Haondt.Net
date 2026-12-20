@@ -5,12 +5,6 @@ namespace Haondt.Web.Core.ModelBinders
 {
     public class OptionalModelBinderProvider : IModelBinderProvider
     {
-        public IModelBinder? GetBinder(ModelBinderProviderContext context)
-        {
-            if (context.Metadata.ModelType.IsGenericType && context.Metadata.ModelType.GetGenericTypeDefinition() == typeof(Optional<>))
-                return new OptionalModelBinder();
-
-            return null;
-        }
+        public IModelBinder? GetBinder(ModelBinderProviderContext context) => Optional.IsOptional(context.Metadata.ModelType) ? new OptionalModelBinder() : null;
     }
 }

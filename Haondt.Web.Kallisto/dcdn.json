@@ -1,0 +1,26 @@
+{
+  "output": "wwwroot/vendored",
+  "npm": {
+    "@haondt/kallisto": [
+      "dist/kallisto.anemone.min.css",
+      "dist/kallisto.coral.min.css",
+      "dist/kallisto.dark.min.css",
+      "dist/kallisto.elements.min.css",
+      "dist/kallisto.extras.min.css",
+      "dist/kallisto.forge.min.css",
+      "dist/kallisto.hex.min.css",
+      "dist/kallisto.ichor.min.css",
+      "dist/kallisto.light.min.css",
+      "dist/kallisto.lite-frame.min.css",
+      "dist/kallisto.lite.min.css",
+      "dist/kallisto.loader.min.js",
+      "dist/kallisto.loader.min.js.map",
+      "dist/kallisto.min.css",
+      "dist/kallisto.min.js",
+      "dist/kallisto.min.js.map",
+      "dist/kallisto.nacre.min.css",
+      "dist/kallisto.olympus.min.css",
+      "dist/kallisto.utils.min.css"
+    ]
+  }
+}

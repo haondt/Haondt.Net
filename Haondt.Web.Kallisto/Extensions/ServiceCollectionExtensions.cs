@@ -1,0 +1,39 @@
+﻿using Haondt.Web.Extensions;
+using Haondt.Web.Kallisto.Services;
+using Haondt.Web.Services;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace Haondt.Web.Kallisto.Extensions
+{
+    public static class ServiceCollectionExtensions
+    {
+        public static IServiceCollection UseKallisto(this IServiceCollection services, IConfiguration configuration, Action<KallistoOptions> configureOptions)
+        {
+
+            var options = new KallistoOptions();
+            configureOptions(options);
+
+            services.Configure<KallistoOptions>(configureOptions);
+
+            services.AddFileExtensionContentType("._hs", "text/hyperscript");
+
+
+            services.AddScoped<IHeadEntryDescriptor>(_ => new StyleSheetDescriptor
+            {
+                Uri = options.KallistoScriptUriBase + "kallisto.min.css"
+            });
+            services.AddScoped<IHeadEntryDescriptor>(_ => new ScriptDescriptor
+            {
+                Uri = options.KallistoScriptUriBase + "kallisto.min.js"
+            });
+
+            return services;
+        }
+
+        public static IServiceCollection UseKallisto(this IServiceCollection services, IConfiguration configuration)
+        {
+            return services.UseKallisto(configuration, _ => { });
+        }
+    }
+}

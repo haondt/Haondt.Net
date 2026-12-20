@@ -37,7 +37,7 @@ namespace Haondt.Web.Services
             {
                 Request = request,
                 Response = response,
-                ShouldEmbedComponentIntoDocument = componentType.GetCustomAttributes(typeof(RenderPageAttribute), false).Length != 0,
+                ShouldEmbedComponentIntoDocument = componentType.GetCustomAttributes(typeof(RenderDocumentAttribute), false).Length != 0,
                 EmbedComponentIntoDocument = c => new Document { Content = c }
             };
             foreach (var middleware in _middlewares)

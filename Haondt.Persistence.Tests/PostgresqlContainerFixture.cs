@@ -33,7 +33,7 @@ namespace Haondt.Persistence.Tests
         public string Host => Container.Hostname;
         public int Port => Container.GetMappedPublicPort(5432);
 
-        public async Task InitializeAsync()
+        public async ValueTask InitializeAsync()
         {
             await Container.StartAsync();
 
@@ -43,6 +43,6 @@ namespace Haondt.Persistence.Tests
             await command.ExecuteNonQueryAsync();
         }
 
-        public Task DisposeAsync() => Container.DisposeAsync().AsTask();
+        public ValueTask DisposeAsync() => Container.DisposeAsync();
     }
 }
