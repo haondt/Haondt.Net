@@ -20,7 +20,11 @@ namespace Haondt.Web.Kallisto.Extensions
 
             services.AddFileExtensionContentType("._hs", "text/hyperscript");
 
-
+            if (options.Options.TryGetValue(out var configurationOptions))
+            {
+                var metaDescriptor = configurationOptions.ToMetaDescriptor();
+                services.AddScoped<IHeadEntryDescriptor>(_ => metaDescriptor);
+            }
             services.AddScoped<IHeadEntryDescriptor>(_ => new StyleSheetDescriptor
             {
                 Uri = options.KallistoScriptUriBase + KallistoStylesheets.Kallisto

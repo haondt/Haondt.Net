@@ -4,6 +4,7 @@ using Haondt.Web.Extensions;
 using Haondt.Web.Htmx.Extensions;
 using Haondt.Web.Kallisto.Extensions;
 using Haondt.Web.Kallisto.Models;
+using Haondt.Web.Kallisto.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,6 +18,13 @@ builder.Services
     {
         o.Theme = KallistoTheme.Hex;
         o.AdditionalStylesheets = [KallistoStylesheets.Extras];
+        o.Options = new KallistoConfigurationOptions
+        {
+            Icon = new KallistoIconOptions
+            {
+                Base = "https://cdn.haondt.dev/npm/lucide-static/latest/icons/"
+            }
+        };
     })
     .AddHaondtWebDemoUI();
 
