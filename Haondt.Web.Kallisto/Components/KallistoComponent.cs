@@ -29,6 +29,7 @@ namespace Haondt.Web.Kallisto.Components
             bool boolValue => boolValue ? new("") : new(),
             Enum enumValue => new(StringFormatter.PascalToKebabCase(enumValue.ToString())),
             ClassContainer classContainerValue => new(classContainerValue.ToString()),
+            Duration durationValue => new(durationValue.ToString()),
             _ => new(value)
         };
 

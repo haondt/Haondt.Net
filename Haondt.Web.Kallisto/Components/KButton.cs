@@ -1,6 +1,7 @@
-
 using Haondt.Web.Kallisto.Attributes;
+using Haondt.Web.Core.Models;
 using Microsoft.AspNetCore.Components;
+using Haondt.Core.Models;
 
 namespace Haondt.Web.Kallisto.Components
 {
@@ -11,32 +12,89 @@ namespace Haondt.Web.Kallisto.Components
         Plain,
         Outline,
         Border,
-        Borderless
+        Borderless,
     }
 
     public enum ButtonColor
     {
-        Text,
         TextStrong,
+        Text,
         TextWeak,
         Primary,
         Accent,
         Danger,
         Success,
-        Secret
+        Secret,
     }
 
     public enum ButtonType
     {
         Button,
         Submit,
-        Reset
+        Reset,
     }
 
     public class KButton : KallistoComponent
     {
-        [Parameter, RootAttribute] public ButtonVariant? Variant { get; set; }
-        [Parameter, RootAttribute] public ButtonColor? Color { get; set; }
-        [Parameter, RootAttribute] public ButtonType? Type { get; set; }
+        /// <summary>
+        /// The visual style
+        /// </summary>
+        [Parameter, RootAttribute] public ButtonVariant Variant { get; set; } = ButtonVariant.Fill;
+        /// <summary>
+        /// The color the variant draws with
+        /// </summary>
+        [Parameter, RootAttribute] public ButtonColor Color { get; set; } = ButtonColor.Text;
+        /// <summary>
+        /// What a click does to the form
+        /// </summary>
+        [Parameter, RootAttribute] public ButtonType Type { get; set; } = ButtonType.Button;
+        /// <summary>
+        /// The name the button submits its <c>[value]</c> under when it submits the form
+        /// </summary>
+        [Parameter, RootAttribute] public string? Name { get; set; }
+        /// <summary>
+        /// What the button submits under its <c>[name]</c>
+        /// </summary>
+        [Parameter, RootAttribute] public string? Value { get; set; }
+        /// <summary>
+        /// The form to submit or reset
+        /// </summary>
+        [Parameter, RootAttribute] public string? Form { get; set; }
+        /// <summary>
+        /// Submits without validating the form
+        /// </summary>
+        [Parameter, RootAttribute] public bool Formnovalidate { get; set; }
+        /// <summary>
+        /// Faded and not clickable
+        /// </summary>
+        [Parameter, RootAttribute] public bool Disabled { get; set; }
+        /// <summary>
+        /// Makes the button a switch that toggles <c>[toggled]</c> on click
+        /// </summary>
+        [Parameter, RootAttribute] public bool Toggleable { get; set; }
+        /// <summary>
+        /// Whether a <c>[toggleable]</c> button is on
+        /// </summary>
+        [Parameter, RootAttribute] public bool Toggled { get; set; }
+        /// <summary>
+        /// Shows a spinner in place of the label and blocks clicks
+        /// </summary>
+        [Parameter, RootAttribute] public bool Loading { get; set; }
+        /// <summary>
+        /// Events that turn <c>[loading]</c> on
+        /// </summary>
+        [Parameter, RootAttribute] public ClassContainer? Showloading { get; set; }
+        /// <summary>
+        /// Events that turn <c>[loading]</c> off
+        /// </summary>
+        [Parameter, RootAttribute] public ClassContainer? Hideloading { get; set; }
+        /// <summary>
+        /// Elements that dispatch the <c>[*loading]</c> events
+        /// </summary>
+        [Parameter, RootAttribute] public string? Loadingsource { get; set; }
+        /// <summary>
+        /// How long a <c>show</c> event waits before the spinner appears
+        /// </summary>
+        [Parameter, RootAttribute] public Duration? Loadingdelay { get; set; }
     }
 }

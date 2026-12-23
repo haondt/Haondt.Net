@@ -1,8 +1,10 @@
 {
   "devDependencies": {
-    "@types/bun": "latest"
+    "@types/bun": "latest",
+    "@types/nunjucks": "^3.2.7",
+    "nunjucks": "^3.2.4"
   },
   "dependencies": {
-    "@haondt/kallisto": "0.0.1-alpha-main-8537179d"
+    "@haondt/kallisto": "link:@haondt/kallisto"
   }
 }

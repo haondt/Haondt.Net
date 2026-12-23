@@ -1,0 +1,59 @@
+{% set className = spec.tag | pascal %}
+{% set helperPrefix = className.slice(1) %}
+using Haondt.Web.Kallisto.Attributes;
+using Haondt.Web.Core.Models;
+using Microsoft.AspNetCore.Components;
+using Haondt.Core.Models;
+
+namespace Haondt.Web.Kallisto.Components
+{
+    {% for attributeName, attribute in spec.attributes %}
+        {% if attribute.kind === "enumeration" %}
+    public enum {{ helperPrefix }}{{ attributeName | pascal }}
+    {
+        {% for attributeValue in attribute.values %}
+        {{ attributeValue | pascal }},
+        {% endfor %}
+    }
+
+        {% elif attribute.kind === "text" %}
+        {% endif %}
+    {% endfor %}
+    public class {{ className }} : KallistoComponent
+    {
+        {% for attributeName, attribute in spec.attributes %}
+        {% if attribute.description %}
+        /// <summary>
+            {% if attribute.description is string %}
+        /// {{ attribute.description }}
+            {% elif attribute.description.html %}
+        /// {{ attribute.description.html | htmlDescription }}
+            {% elif attribute.description.text %}
+        /// {{ attribute.description.text }}
+            {% endif %}
+        /// </summary>
+        {% endif %}
+        [Parameter, RootAttribute] public {{""-}}
+            {%- if attribute.kind === "enumeration" -%}
+                {{ helperPrefix }}{{ attributeName | pascal }}
+            {%- elif attribute.kind === "text" -%}
+                string?
+            {%- elif attribute.kind === "boolean" -%}
+                bool
+            {%- elif attribute.kind === "eventNames" -%}
+                ClassContainer?
+            {%- elif attribute.kind === "extendedSelector" -%}
+                string?
+            {%- elif attribute.kind === "timespan" -%}
+                Duration?
+            {%- endif -%}
+            {{-" "-}}{{ attributeName | pascal }} { get; set; }
+            {%- if attribute.omitted -%}
+                {%- if attribute.kind === "enumeration" -%}
+                {{" "}}= {{ helperPrefix }}{{ attributeName | pascal }}.{{ attribute.omitted | pascal }};
+                {%- endif -%}
+            {%- endif -%}
+        {{""}}
+        {% endfor %}
+    }
+}
