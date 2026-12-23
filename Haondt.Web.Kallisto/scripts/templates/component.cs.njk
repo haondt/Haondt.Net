@@ -21,6 +21,9 @@ namespace Haondt.Web.Kallisto.Components
     {% endfor %}
     public class {{ className }} : KallistoComponent
     {
+        public const string TAG = "{{ spec.tag }}";
+        protected override string TagName => TAG;
+
         {% for attributeName, attribute in spec.attributes %}
         {% if attribute.description %}
         /// <summary>

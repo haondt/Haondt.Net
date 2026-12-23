@@ -35,9 +35,9 @@ nunjucksEnvironment.addFilter("richText", (s: RichText) => {
     return s.text;
 });
 
-for (const spec of COMPONENT_SPECS) {
-    const body = nunjucksEnvironment.render("component.cs.njk", { spec });
-    const className = kebabToPascalCase(spec.tag);
+for (const [name, spec] of Object.entries(COMPONENT_SPECS)) {
+    const body = nunjucksEnvironment.render("component.cs.njk", { name, spec });
+    const className = `K${kebabToPascalCase(name)}`;
     const componentPath = join(outputDirectory, `${className}.cs`);
     console.log(`Creating component file for <${spec.tag}> at ${componentPath}`);
     await Bun.write(componentPath, body);

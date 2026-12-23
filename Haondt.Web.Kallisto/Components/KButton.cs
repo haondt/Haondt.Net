@@ -36,6 +36,9 @@ namespace Haondt.Web.Kallisto.Components
 
     public class KButton : KallistoComponent
     {
+        public const string TAG = "k-button";
+        protected override string TagName => TAG;
+
         /// <summary>
         /// The visual style
         /// </summary>

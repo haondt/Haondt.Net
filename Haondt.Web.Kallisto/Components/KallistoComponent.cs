@@ -8,8 +8,9 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Rendering;
 namespace Haondt.Web.Kallisto.Components
 {
-    public class KallistoComponent : ComponentBase
+    public abstract class KallistoComponent : ComponentBase
     {
+        protected abstract string TagName { get; }
         [Parameter]
         public RenderFragment? ChildContent { get; set; }
 
@@ -54,9 +55,6 @@ namespace Haondt.Web.Kallisto.Components
                         _rootAttributes[StringFormatter.PascalToKebabCase(k)] = formatted;
                 }
         }
-
-        private static readonly ConcurrentDictionary<Type, string> _tagNames = [];
-        protected string TagName => _tagNames.GetOrAdd(GetType(), t => StringFormatter.PascalToKebabCase(t.Name));
 
         protected override void BuildRenderTree(RenderTreeBuilder builder)
         {
