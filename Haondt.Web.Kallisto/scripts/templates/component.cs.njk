@@ -26,17 +26,22 @@ namespace Haondt.Web.Kallisto.Components
         /// <summary>
             {% if attribute.description is string %}
         /// {{ attribute.description }}
-            {% elif attribute.description.html %}
-        /// {{ attribute.description.html | htmlDescription }}
-            {% elif attribute.description.text %}
-        /// {{ attribute.description.text }}
+            {% else %}
+        /// {{ attribute.description | richText }}
             {% endif %}
         /// </summary>
+        {% endif %}
+        {% if attribute.kind === "eventNames" %}
+        /// <remarks>Value: a list of event names</remarks>
+        {% elif attribute.kind === "custom" %}
+        /// <remarks>Value: {{ attribute.values | richText }}</remarks>
         {% endif %}
         [Parameter, RootAttribute] public {{""-}}
             {%- if attribute.kind === "enumeration" -%}
                 {{ helperPrefix }}{{ attributeName | pascal }}
             {%- elif attribute.kind === "text" -%}
+                string?
+            {%- elif attribute.kind === "custom" -%}
                 string?
             {%- elif attribute.kind === "boolean" -%}
                 bool

@@ -1,4 +1,4 @@
-import { COMPONENT_SPECS } from "@haondt/kallisto/spec";
+import { COMPONENT_SPECS, RichText } from "@haondt/kallisto/spec";
 import { parseArgs } from "node:util";
 import { fail, kebabToPascalCase } from "./util";
 import { stat } from "node:fs/promises";
@@ -27,9 +27,13 @@ const nunjucksEnvironment = nunjucks.configure(join(import.meta.dir, "templates"
     throwOnUndefined: true
 });
 nunjucksEnvironment.addFilter("pascal", kebabToPascalCase);
-nunjucksEnvironment.addFilter("htmlDescription", (s: string) =>
-    s.replaceAll("<code>", "<c>")
-        .replaceAll("</code>", "</c>"));
+nunjucksEnvironment.addFilter("richText", (s: RichText) => {
+    if (s.html)
+        return s.html
+            .replaceAll("<code>", "<c>")
+            .replaceAll("</code>", "</c>");
+    return s.text;
+});
 
 for (const spec of COMPONENT_SPECS) {
     const body = nunjucksEnvironment.render("component.cs.njk", { spec });

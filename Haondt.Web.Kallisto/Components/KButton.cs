@@ -41,13 +41,18 @@ namespace Haondt.Web.Kallisto.Components
         /// </summary>
         [Parameter, RootAttribute] public ButtonVariant Variant { get; set; } = ButtonVariant.Fill;
         /// <summary>
-        /// The color the variant draws with
+        /// The color the look is drawn in
         /// </summary>
         [Parameter, RootAttribute] public ButtonColor Color { get; set; } = ButtonColor.Text;
         /// <summary>
         /// What a click does to the form
         /// </summary>
         [Parameter, RootAttribute] public ButtonType Type { get; set; } = ButtonType.Button;
+        /// <summary>
+        /// The form to submit or reset
+        /// </summary>
+        /// <remarks>Value: An element <c>id</c></remarks>
+        [Parameter, RootAttribute] public string? Form { get; set; }
         /// <summary>
         /// The name the button submits its <c>[value]</c> under when it submits the form
         /// </summary>
@@ -56,10 +61,6 @@ namespace Haondt.Web.Kallisto.Components
         /// What the button submits under its <c>[name]</c>
         /// </summary>
         [Parameter, RootAttribute] public string? Value { get; set; }
-        /// <summary>
-        /// The form to submit or reset
-        /// </summary>
-        [Parameter, RootAttribute] public string? Form { get; set; }
         /// <summary>
         /// Submits without validating the form
         /// </summary>
@@ -83,10 +84,12 @@ namespace Haondt.Web.Kallisto.Components
         /// <summary>
         /// Events that turn <c>[loading]</c> on
         /// </summary>
+        /// <remarks>Value: a list of event names</remarks>
         [Parameter, RootAttribute] public ClassContainer? Showloading { get; set; }
         /// <summary>
         /// Events that turn <c>[loading]</c> off
         /// </summary>
+        /// <remarks>Value: a list of event names</remarks>
         [Parameter, RootAttribute] public ClassContainer? Hideloading { get; set; }
         /// <summary>
         /// Elements that dispatch the <c>[*loading]</c> events
