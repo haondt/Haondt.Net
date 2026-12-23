@@ -2,9 +2,9 @@
 {
     public readonly record struct AbsoluteDateTime(long UnixTimeSeconds) : IComparable<AbsoluteDateTime>
     {
-        public readonly DateTimeOffset DateTimeOffset => DateTimeOffset.FromUnixTimeSeconds(UnixTimeSeconds).ToUniversalTime();
-        public readonly DateTime LocalTime => DateTimeOffset.DateTime.ToLocalTime();
-        public readonly DateTime UtcTime => DateTimeOffset.DateTime;
+        public readonly DateTimeOffset DateTimeOffset => DateTimeOffset.FromUnixTimeSeconds(UnixTimeSeconds);
+        public readonly DateTime LocalTime => DateTimeOffset.LocalDateTime;
+        public readonly DateTime UtcTime => DateTimeOffset.UtcDateTime;
         public static AbsoluteDateTime Now => AbsoluteDateTime.Create(DateTime.UtcNow);
 
         public override string ToString()
@@ -27,16 +27,16 @@
             return new AbsoluteDateTime(((DateTimeOffset)dateTime).ToUnixTimeSeconds());
         }
 
-        public static readonly AbsoluteDateTime MinValue = Create(new DateTime(1, 1, 1));
-        public static readonly AbsoluteDateTime MaxValue = Create(new DateTime(9999, 12, 31));
+        public static readonly AbsoluteDateTime MinValue = Create(DateTimeOffset.MinValue);
+        public static readonly AbsoluteDateTime MaxValue = Create(DateTimeOffset.MaxValue);
 
         public static TimeSpan operator -(AbsoluteDateTime a, AbsoluteDateTime b)
         {
             var difference = a.UnixTimeSeconds - b.UnixTimeSeconds;
             return TimeSpan.FromSeconds(difference);
         }
-        public static AbsoluteDateTime operator +(AbsoluteDateTime a, TimeSpan b) => new(a.UnixTimeSeconds + (int)b.TotalSeconds);
-        public static AbsoluteDateTime operator -(AbsoluteDateTime a, TimeSpan b) => new(a.UnixTimeSeconds - (int)b.TotalSeconds);
+        public static AbsoluteDateTime operator +(AbsoluteDateTime a, TimeSpan b) => new(a.UnixTimeSeconds + b.Ticks / TimeSpan.TicksPerSecond);
+        public static AbsoluteDateTime operator -(AbsoluteDateTime a, TimeSpan b) => new(a.UnixTimeSeconds - b.Ticks / TimeSpan.TicksPerSecond);
 
         public static bool operator <=(AbsoluteDateTime a, AbsoluteDateTime b) => a.UnixTimeSeconds <= b.UnixTimeSeconds;
         public static bool operator >=(AbsoluteDateTime a, AbsoluteDateTime b) => a.UnixTimeSeconds >= b.UnixTimeSeconds;

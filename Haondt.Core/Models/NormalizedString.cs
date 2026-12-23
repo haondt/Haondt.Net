@@ -1,10 +1,16 @@
 ﻿namespace Haondt.Core.Models
 {
-    public readonly record struct NormalizedString(string Value)
+    public readonly record struct NormalizedString
     {
-        public static NormalizedString Create(string value)
+        public string Value
         {
-            return new NormalizedString(value?.Trim().ToUpperInvariant() ?? string.Empty);
+            get => field ?? string.Empty;
+            init => field = Normalize(value);
+        }
+        public NormalizedString(string? value) => Value = value ?? string.Empty;
+        public static string Normalize(string? value)
+        {
+            return value?.Trim().ToUpperInvariant() ?? string.Empty;
         }
 
         public static implicit operator string(NormalizedString normalizedString)
@@ -14,8 +20,11 @@
 
         public static implicit operator NormalizedString(string value)
         {
-            return Create(value);
+            return new(value);
         }
+
+        public bool Equals(NormalizedString other) => Value == other.Value;
+        public override int GetHashCode() => Value.GetHashCode();
     }
 }
 

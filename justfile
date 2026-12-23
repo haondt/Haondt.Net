@@ -1,3 +1,5 @@
+mod kallisto 'Haondt.Web.Kallisto'
+
 clean:
     dotnet clean
 
@@ -7,8 +9,12 @@ build project="":
 rebuild: clean build
 
 [arg("build", short="b", long="build", value='')]
-test build='--no-build':
-    dotnet test {{build}}
+test build='--no-build' project="":
+    dotnet test {{build}} \
+        {{
+            if project != "" { "--project " + project / project + ".csproj" }
+            else { "" }
+        }}
 
 
 local_nuget_dir := "$HOME/packages/nuget"
