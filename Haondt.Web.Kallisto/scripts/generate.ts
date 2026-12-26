@@ -1,6 +1,6 @@
 import { COMPONENT_SPECS, RichText } from "@haondt/kallisto/spec";
 import { parseArgs } from "node:util";
-import { fail, kebabToPascalCase } from "./util";
+import { attributeValueToEnum, fail, kebabToPascalCase } from "./util";
 import { stat } from "node:fs/promises";
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
@@ -27,6 +27,7 @@ const nunjucksEnvironment = nunjucks.configure(join(import.meta.dir, "templates"
     throwOnUndefined: true
 });
 nunjucksEnvironment.addFilter("pascal", kebabToPascalCase);
+nunjucksEnvironment.addFilter("attributeEnumValue", attributeValueToEnum);
 nunjucksEnvironment.addFilter("richText", (s: RichText) => {
     if (s.html)
         return s.html
@@ -36,7 +37,8 @@ nunjucksEnvironment.addFilter("richText", (s: RichText) => {
 });
 
 for (const [name, spec] of Object.entries(COMPONENT_SPECS)) {
-    const body = nunjucksEnvironment.render("component.cs.njk", { name, spec });
+    const lite = name.startsWith("lite-");
+    const body = nunjucksEnvironment.render("component.cs.njk", { name, spec, lite });
     const className = `K${kebabToPascalCase(name)}`;
     const componentPath = join(outputDirectory, `${className}.cs`);
     console.log(`Creating component file for <${spec.tag}> at ${componentPath}`);

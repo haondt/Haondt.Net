@@ -1,5 +1,5 @@
 {% set className = spec.tag | pascal %}
-{% set helperPrefix = className.slice(1) %}
+{% set helperPrefix = className.replace(r/^KLite(?=[A-Z0-9])/, "K").slice(1) %}
 using Haondt.Web.Kallisto.Attributes;
 using Haondt.Web.Core.Models;
 using Microsoft.AspNetCore.Components;
@@ -7,18 +7,29 @@ using Haondt.Core.Models;
 
 namespace Haondt.Web.Kallisto.Components
 {
-    {% for attributeName, attribute in spec.attributes %}
-        {% if attribute.kind === "enumeration" %}
+    {% if not lite %}
+        {% for attributeName, attribute in spec.attributes %}
+            {% if attribute.kind === "enumeration" %}
     public enum {{ helperPrefix }}{{ attributeName | pascal }}
     {
-        {% for attributeValue in attribute.values %}
-        {{ attributeValue | pascal }},
-        {% endfor %}
+            {% for attributeValue in attribute.values %}
+        {{ attributeValue | attributeEnumValue }},
+            {% endfor %}
     }
 
-        {% elif attribute.kind === "text" %}
+            {% elif attribute.kind === "text" %}
+            {% endif %}
+        {% endfor %}
+    {% endif %}
+    {% if spec.description %}
+    /// <summary>
+        {% if spec.description is string %}
+    /// {{ spec.description }}
+        {% else %}
+    /// {{ spec.description | richText }}
         {% endif %}
-    {% endfor %}
+    /// </summary>
+    {% endif %}
     public class {{ className }} : KallistoComponent
     {
         public const string TAG = "{{ spec.tag }}";
@@ -41,7 +52,7 @@ namespace Haondt.Web.Kallisto.Components
         {% endif %}
         [Parameter, RootAttribute] public {{""-}}
             {%- if attribute.kind === "enumeration" -%}
-                {{ helperPrefix }}{{ attributeName | pascal }}
+                {{ helperPrefix }}{{ attributeName | attributeEnumValue }}?
             {%- elif attribute.kind === "text" -%}
                 string?
             {%- elif attribute.kind === "custom" -%}
@@ -58,7 +69,7 @@ namespace Haondt.Web.Kallisto.Components
             {{-" "-}}{{ attributeName | pascal }} { get; set; }
             {%- if attribute.omitted -%}
                 {%- if attribute.kind === "enumeration" -%}
-                {{" "}}= {{ helperPrefix }}{{ attributeName | pascal }}.{{ attribute.omitted | pascal }};
+                {{" "}}= {{ helperPrefix }}{{ attributeName | pascal }}.{{ attribute.omitted | attributeEnumValue }};
                 {%- endif -%}
             {%- endif -%}
         {{""}}

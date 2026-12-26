@@ -34,6 +34,9 @@ namespace Haondt.Web.Kallisto.Components
         Reset,
     }
 
+    /// <summary>
+    /// A component for the user to click on, often to trigger some kind of action.
+    /// </summary>
     public class KButton : KallistoComponent
     {
         public const string TAG = "k-button";
@@ -42,15 +45,15 @@ namespace Haondt.Web.Kallisto.Components
         /// <summary>
         /// The visual style
         /// </summary>
-        [Parameter, RootAttribute] public ButtonVariant Variant { get; set; } = ButtonVariant.Fill;
+        [Parameter, RootAttribute] public ButtonVariant? Variant { get; set; } = ButtonVariant.Fill;
         /// <summary>
         /// The color the look is drawn in
         /// </summary>
-        [Parameter, RootAttribute] public ButtonColor Color { get; set; } = ButtonColor.Text;
+        [Parameter, RootAttribute] public ButtonColor? Color { get; set; } = ButtonColor.Text;
         /// <summary>
         /// What a click does to the form
         /// </summary>
-        [Parameter, RootAttribute] public ButtonType Type { get; set; } = ButtonType.Button;
+        [Parameter, RootAttribute] public ButtonType? Type { get; set; } = ButtonType.Button;
         /// <summary>
         /// The form to submit or reset
         /// </summary>
